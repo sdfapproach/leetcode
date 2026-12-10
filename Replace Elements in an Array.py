@@ -1,0 +1,14 @@
+# https://leetcode.com/problems/replace-elements-in-an-array/description/?envType=daily-question&envId=2026-12-10
+# Replace Elements in an Array
+
+class Solution:
+    def arrayChange(self, nums: list[int], operations: list[list[int]]) -> list[int]:
+        
+        pos = {num: i for i, num in enumerate(nums)}
+
+        for old, new in operations:
+            i = pos.pop(old)
+            nums[i] = new
+            pos[new] = i
+
+        return nums
